@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSnap - Conservation of Natural Resources</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #0f9b8e, #2c7bbf);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Floating Leaves */
+.leaf {
+    position: absolute;
+    font-size: 30px;
+    animation: floatLeaf 10s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatLeaf {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Wave Animation */
+.wave {
+    position: fixed;
+    bottom: 0;
+    width: 200%;
+    height: 120px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 43%;
+    animation: waveMove 8s linear infinite;
+    pointer-events: none; /* ✅ allows clicks through */
+}
+
+@keyframes waveMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 20px;
+    text-align: center;
+    animation: fadeIn 2s ease-in;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 42px;
+}
+
+.essay {
+    background-color: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: justify;
+    line-height: 1.8;
+    font-size: 18px;
+    backdrop-filter: blur(5px);
+}
+
+/* Button */
+.btn {
+    margin-top: 35px;
+    padding: 15px 35px;
+    font-size: 18px;
+    background-color: #00e676;
+    color: black;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #00ffae;
+}
+
+.btn:hover {
+    background-color: #00c853;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00ffae;
+}
+
+/* Ripple Effect */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255,255,255,0.6);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Leaves -->
+<div class="leaf" style="left:10%; animation-delay:0s;">🍃</div>
+<div class="leaf" style="left:30%; animation-delay:3s;">🌿</div>
+<div class="leaf" style="left:50%; animation-delay:6s;">🍃</div>
+<div class="leaf" style="left:70%; animation-delay:2s;">🌱</div>
+<div class="leaf" style="left:90%; animation-delay:5s;">🍃</div>
+
+<div class="container">
+    <h1>🌍 Conservation of Natural Resources</h1>
+
+    <div class="essay">
+        Natural resources form the backbone of economic development and human survival. 
+        Resources such as forests, water, soil, minerals, and fossil fuels support agriculture, 
+        industries, and daily life. However, uncontrolled exploitation and population growth 
+        have resulted in environmental degradation and climate change. These challenges 
+        demand immediate attention and sustainable action.
+
+        Conservation involves the scientific management and careful use of resources to 
+        prevent depletion and ensure long-term availability. Renewable energy adoption, 
+        afforestation, sustainable agriculture, recycling, and environmental awareness 
+        campaigns are essential steps toward ecological balance. Technological innovation 
+        combined with responsible consumption can significantly reduce environmental stress.
+
+        Ultimately, conservation is both a social and ethical responsibility. By preserving 
+        natural resources today, we safeguard biodiversity, maintain ecological stability, 
+        and secure a sustainable future for generations to come.
+    </div>
+
+    <button class="btn" onclick="openApp(event)">🚀 Open EcoTracker Web App</button>
+
+    <footer>
+        Created by Brainstorm Brigade | EcoTracker Sustainability Project | Class VIII C
+    </footer>
+</div>
+
+<div class="wave"></div>
+
+<script>
+function openApp(e) {
+    // Ripple effect
+    const button = e.currentTarget;
+    const circle = document.createElement("span");
+    const diameter = Math.max(button.clientWidth, button.clientHeight);
+    const radius = diameter / 2;
+
+    circle.style.width = circle.style.height = `${diameter}px`;
+    circle.style.left = `${e.clientX - button.getBoundingClientRect().left - radius}px`;
+    circle.style.top = `${e.clientY - button.getBoundingClientRect().top - radius}px`;
+    circle.classList.add("ripple");
+
+    const ripple = button.getElementsByClassName("ripple")[0];
+    if (ripple) {
+        ripple.remove();
+    }
+
+    button.appendChild(circle);
+
+    // Open link
+    window.open("https://eco-snap-star.lovable.app", "_blank");
+}
+</script>
+
+</body>
+</html>
+```
